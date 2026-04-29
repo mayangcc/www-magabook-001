@@ -1,0 +1,338 @@
+body {
+   margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(120deg, #fff, #fbc2eb);
+}
+
+    /* Sakura petals */
+.sakura {
+    position: fixed;
+    top: -10px;
+    color: pink;
+    font-size: 20px;
+    animation: fall linear infinite;
+    opacity: 0.8;
+    z-index: -1;
+}
+
+@keyframes fall {
+0% {
+    transform: translateY(-10px) translateX(0);
+}
+100% {
+    transform: translateY(100vh) translateX(100px);
+}
+}
+
+.header {
+    position: absolute;
+    top: 20px;
+    left: 30px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img,
+.logo h1 {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.website-title {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 20px;
+    color: #f06292;
+}
+
+.chopper-logo {
+    width: 45px;
+     margin: 0;
+    margin-left: 8px;
+}
+
+.register-title {
+    font-family: 'Concert One', cursive;
+    font-size: 60px;
+    text-align: center;
+    color: #c2e5ff;
+    -webkit-text-stroke: 1px #f091b2;
+    letter-spacing: 2px;
+    margin-top: auto;
+}
+
+.row {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+}
+
+.col {
+    padding: 20px; /* Optional spacing */
+}
+
+
+.middle {
+    flex: 2;
+    max-width: 650px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    background: rgba(255, 255, 255, 0.3);
+    padding: 30px;
+    border-radius: 36px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Container for the side-by-side pairs */
+.input-group {
+    display: flex;
+    gap: 10px;       /* Space between the two fields */
+    width: 100%;
+}
+
+/* Container for each Label + Input pair */
+.input-field {
+    display: flex;
+    flex-direction: column;
+    flex: 1;         /* Forces both fields to take up equal width */
+    margin-bottom: 15px; /* Ensure the field takes up space and prevents overlap */
+}
+
+.input-field .forgot-link {
+    font-size: 12px;
+    color: #f06292;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    text-align: right;
+    margin-top: 5px;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+form label {
+    font-size: 12px;
+    color: #f06292;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+form input, form select {
+    width: 100%;
+    margin-bottom: 0 !important; /* Remove the negative margin to prevent overlap */
+    box-sizing: border-box;
+    font-size: 14px;
+    padding: 10px;
+    color: rgba(240, 98, 146, 0.5);
+    opacity: 0.5;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    border-radius: 36px;
+    outline: none;
+    opacity: 1 !important;     /* Ensure the input is fully opaque by default */
+
+    /* The Gradient Magic */
+    border: 2px solid transparent;
+    background-image: linear-gradient(white, white), 
+                        linear-gradient(120deg, #f091b2, #b1ebf3);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+}
+
+form input:focus, form select:focus {
+    color: #ff1966 !important; /* A stronger pink when focused */
+    opacity: 1 !important;     /* Fully opaque when focused */
+
+        /* The Gradient Magic */
+    border: 2px solid transparent;
+    background-image: linear-gradient(white, white), 
+                        linear-gradient(120deg, #f091b2, #b1ebf3);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+}
+
+/* This targets the placeholder text specifically */
+form input::placeholder {
+    color: rgba(240, 98, 146, 0.4); /* A softer version of your pink */
+    font-size: 13px;              /* Slightly smaller than typed text */
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    opacity: 1;                    /* Required for Firefox compatibility */
+}
+
+/*This prevents the ugly yellow background and keeps your pink text */
+form input:-webkit-autofill,
+form input:-webkit-autofill:hover, 
+form input:-webkit-autofill:focus, 
+form input:-webkit-autofill:active {
+    -webkit-text-fill-color: #f06292; /* Keeps your pink text color */
+    -webkit-box-shadow: 0 0 0px 1000px white inset; /* Floods the inside with white */
+    transition: background-color 5000s ease-in-out 0s; /* "Freezes" the background */
+}
+
+/*This forces the gradient border to stay active during autofill */
+form input:-webkit-autofill {
+    border: 2px solid transparent !important;
+    background-image: linear-gradient(white, white), 
+                      linear-gradient(120deg, #ff4081, #facadb) !important;
+    background-origin: border-box !important;
+    background-clip: padding-box, border-box !important;
+}
+
+/* Ensure the background stays white for the calendar popup */
+form input::-webkit-datetime-edit {
+    padding: 0 10px;
+}
+
+form button {
+    font-size: larger;
+    font-family: 'Concert One', cursive;
+    padding: 13px;
+    color: white;
+    border-radius: 40px !important;
+    background: linear-gradient(145deg, #b1ebf3, #f091b2) !important;
+    box-shadow: 0 8px 15px rgba(231, 84, 128, 0.35) !important;
+    transition: all 0.15s ease-in-out;
+    border: none !important;
+
+}
+
+form button:hover {
+    background: linear-gradient(145deg, #f091b2, #b1ebf3) !important;
+    box-shadow: 0 10px 20px rgba(231, 84, 128, 0.35) !important;
+}
+/* 🌸 SWEETALERT FINAL DESIGN 🌸 */
+
+/* Wrapper for positioning */
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+/* Add space for icon */
+.password-wrapper input {
+    padding-right: 40px;
+}
+
+/* Eye icon styling */
+.toggle-password {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 16px;
+    color:#f06292;
+}
+
+/* 📅 Date wrapper */
+.date-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+/* Add space for icon */
+.date-wrapper input {
+    padding-right: 40px;
+}
+
+/* Calendar icon */
+.calendar-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #f06292;
+    cursor: pointer;
+}
+
+/* 🌸 Flatpickr Theme Override 🌸 */
+
+.flatpickr-calendar {
+    border-radius: 20px;
+    border: none;
+    box-shadow: 0 10px 30px rgba(240, 98, 146, 0.3);
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Header */
+.flatpickr-months {
+    background: #f06292;
+    color: white;
+    border-radius: 20px 20px 0 0;
+}
+
+/* Days */
+.flatpickr-day.selected {
+    background: #f06292 !important;
+    border-color: #f06292 !important;
+}
+
+.flatpickr-day:hover {
+    background: #fbc2eb;
+}
+
+/* Today */
+.flatpickr-day.today {
+    border-color: #f06292;
+}
+
+/* Arrows */
+.flatpickr-prev-month,
+.flatpickr-next-month {
+    fill: white;
+}
+
+/* Popup card */
+.swal2-popup {
+    background: #f3e6ea !important; /* soft pink-gray */
+    border-radius: 30px !important;
+    padding: 10px 20px !important;
+    font-family: 'sans-serif', Arial, Helvetica, sans-serif !important;
+    box-shadow: 0 0px 40px rgba(236, 64, 122, 0.2);
+}
+
+/* Title */
+.swal2-title {
+    color: #e75480 !important;
+    font-size: 27px !important;
+    margin-top: 10px;
+}
+
+/* Text */
+.swal2-html-container {
+    color: #e75480 !important;
+    font-family: 'sans-serif', Arial, Helvetica, sans-serif !important;
+    font-size: 16px;
+}
+
+/* Icon (circle + check) */
+.swal2-success-ring {
+    border-color: #7fdaf8 !important;
+}
+
+.swal2-success-line-tip,
+.swal2-success-line-long {
+    background-color: #7fdaf8 !important;
+}
+
+/* BUTTON — THIS IS THE BIG DIFFERENCE */
+.swal2-confirm {
+    background: #ec407a!important;
+    border-radius: 50px !important;
+    padding: 10px 35px !important;
+    font-size: 16px !important;
+    font-family: 'Concert One', cursive !important;
+    color: white !important;
+}
+
+/* Hover = soft lift */
+.swal2-confirm:hover {
+    background:#f06292 !important;
+    box-shadow: 0 8px 20px rgba(231, 84, 128, 0.35) !important;
+}
+
